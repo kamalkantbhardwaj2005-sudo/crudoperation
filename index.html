@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student CRUD</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        width: 700px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    input {
+        padding: 10px;
+        margin: 5px;
+        width: 30%;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 5px;
+        font-weight: bold;
+    }
+
+    .add-btn {
+        background: #28a745;
+        color: white;
+    }
+
+    .edit-btn {
+        background: #ffc107;
+        color: black;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background: #f4f4f4;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎓 Student Management</h2>
+
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="roll" placeholder="Roll No">
+    <input type="text" id="address" placeholder="Address">
+    <button class="add-btn" onclick="addStudent()">Add</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+let students = [];
+let editIndex = -1;
+
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let roll = document.getElementById("roll").value;
+    let address = document.getElementById("address").value;
+
+    if (!name || !roll || !address) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    if (editIndex === -1) {
+        students.push({ name, roll, address });
+    } else {
+        students[editIndex] = { name, roll, address };
+        editIndex = -1;
+    }
+
+    clearInputs();
+    displayStudents();
+}
+
+function displayStudents() {
+    let table = document.getElementById("tableBody");
+    table.innerHTML = "";
+
+    students.forEach((student, index) => {
+        table.innerHTML += `
+            <tr>
+                <td>${student.name}</td>
+                <td>${student.roll}</td>
+                <td>${student.address}</td>
+                <td>
+                    <button class="edit-btn" onclick="editStudent(${index})">Edit</button>
+                    <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function editStudent(index) {
+    let student = students[index];
+    document.getElementById("name").value = student.name;
+    document.getElementById("roll").value = student.roll;
+    document.getElementById("address").value = student.address;
+
+    editIndex = index;
+}
+
+function deleteStudent(index) {
+    students.splice(index, 1);
+    displayStudents();
+}
+
+function clearInputs() {
+    document.getElementById("name").value = "";
+    document.getElementById("roll").value = "";
+    document.getElementById("address").value = "";
+}
+</script>
+
+</body>
+</html>
